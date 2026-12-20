@@ -7,7 +7,13 @@ async function request(path, options = {}) {
   const headers = { ...(options.headers || {}) };
   if (token) headers.Authorization = 'Bearer ' + token;
   const response = await fetch(apiBase + path, { ...options, headers, cache: 'no-store', credentials: 'omit' });
-  if (!response.ok) throw new Error(response.status === 401 ? 'Срок входа истёк. Войдите снова.' : 'Не удалось получить данные. Попробуйте позже.');
+  if (!response.ok) {
+    const error = new Error(response.status === 401
+      ? (path === '/api/login' ? 'Код неверный, уже использован или срок его действия истёк.' : 'Срок входа истёк. Получите новый код в боте.')
+      : 'Не удалось получить данные. Попробуйте позже.');
+    error.status = response.status;
+    throw error;
+  }
   return response.json();
 }
 function item(title, details) {
@@ -37,10 +43,10 @@ async function refresh() {
 }
 function view() { $('login').hidden = !!token; $('workspace').hidden = !token; $('logout').hidden = !token; if (token) refresh(); }
 $('login-form').addEventListener('submit', async event => {
-  event.preventDefault(); $('error').textContent = '';
+  event.preventDefault(); $('error').textContent = ''; $('login-help').hidden = true;
   try { const result = await request('/api/login', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({code: $('code').value.trim()}) });
     token = result.token; sessionStorage.setItem('scout_session', token); $('code').value = ''; view();
-  } catch (error) { $('error').textContent = error.message; }
+  } catch (error) { $('error').textContent = error.message; $('login-help').hidden = error.status !== 401; }
 });
 $('logout').addEventListener('click', () => { token = ''; sessionStorage.removeItem('scout_session'); view(); });
 $('refresh').addEventListener('click', refresh);

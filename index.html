@@ -12,8 +12,9 @@
     <header><span class="mark">МР</span><div><h1>Маркетинговый разведчик</h1><p>Исследования и результаты</p></div><button id="logout" hidden>Выйти</button></header>
     <section id="login" class="card">
       <h2>Вход в кабинет</h2>
-      <p>Отправьте команду /login боту @market_scoutbot и введите полученный код.</p>
+      <p>Получите код в <a href="https://t.me/market_scoutbot" target="_blank" rel="noopener noreferrer">Telegram-боте</a> и введите его здесь. Код действует один час.</p>
       <form id="login-form"><label for="code">Код входа</label><input id="code" autocomplete="one-time-code" required><button>Войти</button></form>
+      <p id="login-help" hidden>Вернитесь в <a href="https://t.me/market_scoutbot" target="_blank" rel="noopener noreferrer">бота</a>, нажмите «🔑 Получить новый код» и введите его здесь. Если кнопки не видно, отправьте боту /login.</p>
     </section>
     <section id="workspace" hidden>
       <div class="intro"><div><h2>Исследования</h2><p>Результаты, которые вам доступны</p></div><button id="refresh">Обновить</button></div>
