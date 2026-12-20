@@ -10,7 +10,7 @@ async function request(path, options = {}) {
   if (!response.ok) {
     const error = new Error(response.status === 401
       ? (path === '/api/login' ? 'Код неверный, уже использован или срок его действия истёк.' : 'Срок входа истёк. Получите новый код в боте.')
-      : 'Не удалось получить данные. Попробуйте позже.');
+      : (response.status === 429 ? 'Слишком много попыток. Подождите минуту и попробуйте снова.' : 'Не удалось получить данные. Попробуйте позже.'));
     error.status = response.status;
     throw error;
   }
@@ -28,7 +28,7 @@ async function refresh() {
     const data = await request('/api/studies');
     $('studies').replaceChildren();
     for (const study of data.studies) {
-      const card = item(study.title || 'Исследование', [study.status || '', ...(study.author ? ['Автор: ' + study.author] : [])]);
+      const card = item(study.title || 'Исследование', [study.status || '', ...(study.author ? ['Автор: ' + study.author] : []), ...(study.note ? ['Пожелание: ' + study.note] : [])]);
       const button = document.createElement('button'); button.textContent = 'Открыть отчёт';
       button.addEventListener('click', async () => { try { const report = await request('/api/studies/' + encodeURIComponent(study.id) + '/report'); $('report-text').textContent = report.text; $('report').hidden = false; $('report').scrollIntoView(); } catch (error) { $('error').textContent = error.message; } });
       card.append(button); $('studies').append(card);

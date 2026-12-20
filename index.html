@@ -10,10 +10,16 @@
 <body>
   <main>
     <header><span class="mark">МР</span><div><h1>Маркетинговый разведчик</h1><p>Исследования и результаты</p></div><button id="logout" hidden>Выйти</button></header>
+    <section class="instructions" aria-label="Как начать исследование">
+      <h2>Здесь хранятся результаты исследований</h2>
+      <p>Чтобы начать новое исследование, откройте бота и отправьте ему одну ссылку на проект: сайт, канал Telegram, видео или канал YouTube, страницу ВКонтакте, профиль, публикацию или Reels в Instagram. Можно отправить ссылку на рекламу. Некоторые материалы могут быть недоступны из-за ограничений площадок.</p>
+      <p>Добавьте пожелание, например: «Посмотрите продукты, цены и как проект привлекает клиентов». Оно сохранится вместе с исследованием, но пока не влияет на автоматический сбор.</p>
+      <a class="bot-link" href="https://t.me/market_scoutbot" target="_blank" rel="noopener noreferrer">Начать исследование в боте</a>
+    </section>
     <section id="login" class="card">
       <h2>Вход в кабинет</h2>
       <p>Получите код в <a href="https://t.me/market_scoutbot" target="_blank" rel="noopener noreferrer">Telegram-боте</a> и введите его здесь. Код действует один час.</p>
-      <form id="login-form"><label for="code">Код входа</label><input id="code" autocomplete="one-time-code" required><button>Войти</button></form>
+      <form id="login-form"><label for="code">Код входа</label><input id="code" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" required><button>Войти</button></form>
       <p id="login-help" hidden>Вернитесь в <a href="https://t.me/market_scoutbot" target="_blank" rel="noopener noreferrer">бота</a>, нажмите «🔑 Получить новый код» и введите его здесь. Если кнопки не видно, отправьте боту /login.</p>
     </section>
     <section id="workspace" hidden>
@@ -26,6 +32,6 @@
     <p id="error" role="alert"></p>
   </main>
   <script src="config.js"></script>
-  <script src="app.js?v=20261220-2"></script>
+  <script src="app.js?v=20261220-3"></script>
 </body>
 </html>
