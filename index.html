@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Маркетинговый разведчик</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header><span class="mark">МР</span><div><h1>Маркетинговый разведчик</h1><p>Исследования и результаты</p></div><button id="logout" hidden>Выйти</button></header>
+    <section id="login" class="card">
+      <h2>Вход в кабинет</h2>
+      <p>Получите код входа в Telegram-боте и введите его здесь.</p>
+      <form id="login-form"><label for="code">Код входа</label><input id="code" autocomplete="one-time-code" required><button>Войти</button></form>
+    </section>
+    <section id="workspace" hidden>
+      <div class="intro"><div><h2>Исследования</h2><p>Результаты, которые вам доступны</p></div><button id="refresh">Обновить</button></div>
+      <p id="status" role="status"></p>
+      <div id="studies" class="grid"></div>
+      <section id="report" class="card" hidden><button id="close-report">Закрыть</button><h2>Отчёт</h2><pre id="report-text"></pre></section>
+      <section id="users-section" hidden><h2>Участники</h2><div id="users" class="grid"></div></section>
+    </section>
+    <p id="error" role="alert"></p>
+  </main>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
